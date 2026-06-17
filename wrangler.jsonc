@@ -1,0 +1,36 @@
+{
+  // Schema reference for wrangler configuration
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Name of your worker
+  "name": "rwsdk-useclient-boot-repro",
+
+  // Entry point for your worker
+  "main": "src/worker.tsx",
+
+  // Compatibility settings
+  "compatibility_date": "2025-08-21",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Assets configuration
+  "assets": {
+    "binding": "ASSETS"
+  },
+
+  // A Durable Object — @cloudflare/vite-plugin probes its export types at boot
+  // (evaluating the worker entry before the directive scan completes). See #1231.
+  "durable_objects": {
+    "bindings": [{ "name": "REPRO_DO", "class_name": "ReproDurableObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ReproDurableObject"] }],
+
+  // Observability settings
+  "observability": {
+    "enabled": true
+  },
+
+  // Environment variables
+  "vars": {
+    // Add your environment variables here
+  }
+}

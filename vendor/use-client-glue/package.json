@@ -1,0 +1,11 @@
+{
+  "name": "use-client-glue",
+  "version": "1.0.0",
+  "description": "A node_modules package whose entry is a 'use client' module — stand-in for any third-party client-glue (e.g. a data-layer hydrator) that an app registers via forceClientPaths.",
+  "type": "module",
+  "exports": {
+    "./client": "./client.js"
+  },
+  "files": ["client.js"],
+  "license": "MIT"
+}
